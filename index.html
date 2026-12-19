@@ -1,0 +1,174 @@
+
+<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Birthday Surprise ✨</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Floating background elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <!-- Welcome screen -->
+    <section class="screen active" id="welcomeScreen">
+
+        <div class="welcome-content">
+            <div class="small-star">✦ ✧ ✦</div>
+
+            <p class="subtitle">A LITTLE SOMETHING FOR SOMEONE SPECIAL</p>
+
+            <h1>
+                Something magical<br>
+                is waiting for you...
+            </h1>
+
+            <p class="description">
+                A little surprise, made with love.
+            </p>
+
+            <button class="main-btn" onclick="showScreen('detailsScreen')">
+                Let's Begin <span>→</span>
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- Details screen -->
+    <section class="screen" id="detailsScreen">
+
+        <div class="details-card">
+
+            <span class="card-icon">🎀</span>
+
+            <p class="subtitle">BEFORE THE MAGIC BEGINS</p>
+
+            <h2>Tell us about yourself</h2>
+
+            <p class="description">
+                Just a couple of little details...
+            </p>
+
+            <form id="birthdayForm">
+
+                <label for="personName">Your name</label>
+                <input
+                    type="text"
+                    id="personName"
+                    placeholder="Enter your name..."
+                    maxlength="40"
+                    required
+                >
+
+                <label for="birthDate">Your date of birth</label>
+                <input
+                    type="date"
+                    id="birthDate"
+                    required
+                >
+
+                <p class="error" id="errorMessage"></p>
+
+                <button type="submit" class="main-btn">
+                    Reveal My Surprise ✨
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Transition screen -->
+    <section class="screen" id="transitionScreen">
+
+        <div class="transition-content">
+
+            <div class="gift">🎁</div>
+
+            <h2>Making a little magic...</h2>
+
+            <p>Something special is coming your way.</p>
+
+            <div class="loading-line">
+                <div></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Birthday celebration screen -->
+    <section class="screen" id="birthdayScreen">
+
+        <div class="birthday-content">
+
+            <p class="subtitle">TODAY IS ALL ABOUT YOU</p>
+
+            <div class="cake">🎂</div>
+
+            <h1>
+                Happy Birthday,
+                <span id="displayName">Friend</span>!
+            </h1>
+
+            <p class="birthday-message" id="birthdayMessage">
+                May your day be filled with happiness,
+                beautiful memories and endless smiles.
+            </p>
+
+            <div class="celebration-text">
+                ✨ Make a wish! ✨
+            </div>
+
+            <button class="main-btn" onclick="showFinalMessage()">
+                One More Surprise 💌
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Final message screen -->
+    <section class="screen" id="finalScreen">
+
+        <div class="final-content">
+
+            <div class="envelope">💌</div>
+
+            <p class="subtitle">A LITTLE MESSAGE FOR YOU</p>
+
+            <h1>You deserve all the happiness!</h1>
+
+            <p class="final-message" id="finalMessage">
+                Keep smiling, keep shining and never stop being
+                the wonderful person you are.
+                May this new year of your life bring countless
+                beautiful moments.
+            </p>
+
+            <div class="final-stars">♡ ✧ ♡</div>
+
+            <p class="signature">With lots of good wishes ❤️</p>
+
+            <button class="main-btn" onclick="restartWebsite()">
+                Start Again ↻
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
