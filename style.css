@@ -1,0 +1,417 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #fff0f5,
+        #eee7ff,
+        #fff5e9
+    );
+    color: #59465e;
+    overflow-x: hidden;
+}
+
+/* Background decorations */
+
+.floating-elements {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.float-item {
+    position: absolute;
+    bottom: -30px;
+    color: #d99ac4;
+    opacity: 0.5;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Screen transitions */
+
+.screen {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+    animation: cinematicIn 1s ease both;
+}
+
+.screen.leaving {
+    animation: cinematicOut 0.5s ease both;
+}
+
+@keyframes cinematicIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes cinematicOut {
+    to {
+        opacity: 0;
+        transform: scale(1.04);
+        filter: blur(8px);
+    }
+}
+
+/* Typography */
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 6vw, 4.5rem);
+    line-height: 1.2;
+    margin: 22px 0;
+    color: #805c83;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin: 15px 0;
+    color: #805c83;
+}
+
+.subtitle {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: #b27ba6;
+    font-weight: 700;
+}
+
+.description {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #927c96;
+    margin: 15px 0 30px;
+}
+
+/* Welcome screen */
+
+.welcome-content {
+    max-width: 750px;
+}
+
+.small-star {
+    font-size: 2rem;
+    color: #d89bc1;
+    margin-bottom: 30px;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* Buttons */
+
+.main-btn {
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #dca8c8, #bca4dc);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(178, 139, 192, 0.25);
+    transition: 0.3s ease;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(178, 139, 192, 0.4);
+}
+
+.main-btn span {
+    margin-left: 8px;
+}
+
+/* Details card */
+
+.details-card {
+    width: 100%;
+    max-width: 460px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+    padding: 40px 30px;
+    box-shadow: 0 15px 50px rgba(150, 120, 160, 0.12);
+    backdrop-filter: blur(15px);
+}
+
+.card-icon {
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+form {
+    text-align: left;
+    margin-top: 30px;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 18px 0 8px;
+    color: #806887;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e7d8ed;
+    border-radius: 12px;
+    background: #fffaff;
+    color: #59465e;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #c29bce;
+    box-shadow: 0 0 0 3px rgba(194, 155, 206, 0.15);
+}
+
+form .main-btn {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.error {
+    color: #c65d7b;
+    font-size: 0.8rem;
+    margin-top: 10px;
+}
+
+/* Loading transition */
+
+.transition-content {
+    max-width: 500px;
+}
+
+.gift {
+    font-size: 6rem;
+    animation: giftBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(5deg);
+    }
+}
+
+.transition-content p {
+    margin: 15px 0;
+    color: #927c96;
+}
+
+.loading-line {
+    width: 220px;
+    height: 5px;
+    margin: 30px auto;
+    border-radius: 10px;
+    background: #eadcf0;
+    overflow: hidden;
+}
+
+.loading-line div {
+    height: 100%;
+    width: 0;
+    background: #c69acb;
+    animation: loading 2.5s ease forwards;
+}
+
+@keyframes loading {
+    to {
+        width: 100%;
+    }
+}
+
+/* Birthday screen */
+
+.birthday-content {
+    max-width: 800px;
+}
+
+.cake {
+    font-size: clamp(5rem, 12vw, 8rem);
+    margin: 20px 0;
+    animation: cakeAppear 1.5s ease;
+}
+
+@keyframes cakeAppear {
+    from {
+        transform: scale(0.3) translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.birthday-content h1 span {
+    display: inline-block;
+    color: #c17fa9;
+}
+
+.birthday-message {
+    max-width: 550px;
+    margin: 20px auto;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #927c96;
+}
+
+.celebration-text {
+    margin: 30px 0;
+    color: #b27ba6;
+    font-size: 1.2rem;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+/* Final screen */
+
+.final-content {
+    max-width: 650px;
+    background: rgba(255,255,255,0.4);
+    padding: 40px;
+    border-radius: 25px;
+}
+
+.envelope {
+    font-size: 4.5rem;
+    margin-bottom: 25px;
+    animation: giftBounce 2s infinite;
+}
+
+.final-message {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: #927c96;
+    margin: 25px 0;
+}
+
+.final-stars {
+    font-size: 2rem;
+    color: #c17fa9;
+    margin: 25px 0;
+}
+
+.signature {
+    margin-bottom: 30px;
+    color: #ad7fa7;
+    font-style: italic;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .subtitle {
+        font-size: 0.62rem;
+        letter-spacing: 2px;
+    }
+
+    .details-card {
+        padding: 32px 22px;
+    }
+
+    .final-content {
+        padding: 25px 18px;
+    }
+
+    .main-btn {
+        padding: 14px 24px;
+        font-size: 0.9rem;
+    }
+
+    .birthday-message,
+    .final-message {
+        font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
